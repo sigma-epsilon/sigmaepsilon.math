@@ -539,5 +539,8 @@ def find2d(arr, space):
     """Return the indices in `space` matching each unique value of `arr`, row-wise."""
     res = np.zeros(arr.shape, dtype=np.uint64)
     for i in prange(arr.shape[0]):
-        res[i] = find1d(arr[i], space)
+        # Calling parallel find1d here nests parallel regions, which aborts
+        # with Numba's workqueue threading layer. Keep the inner loop serial.
+        for j in range(arr.shape[1]):
+            res[i, j] = np.where(arr[i, j] == space)[0][0]
     return res
