@@ -20,6 +20,13 @@ def load_tests(loader, tests, ignore):  # pragma: no cover
 
 
 class TestUtils(unittest.TestCase):
+    def test_find2d(self):
+        space = np.array([7, 3, 5, 1])
+        arr = np.array([[5, 7, 3], [1, 3, 5]])
+        indices = nu.find2d(arr, space)
+        self.assertEqual(indices.dtype, np.uint64)
+        np.testing.assert_array_equal(indices, [[2, 0, 1], [3, 1, 2]])
+
     def test_arraysetops(self):
         arr = np.array([[1, 2, 3], [1, 2, 4]], dtype=int)
         arraysetops.unique2d(arr)
